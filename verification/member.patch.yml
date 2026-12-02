@@ -1,0 +1,3 @@
+- insert:
+    - id: workspace-topics-member-fixture
+      name: ./member-fixture.mjs

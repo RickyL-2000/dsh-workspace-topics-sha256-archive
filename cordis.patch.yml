@@ -1,0 +1,5 @@
+- insert:
+    - id: workspace-topics
+      name: dsh-workspace-topics
+      config:
+        stateFile: !!js "dshHomePath('profiles', ctx.get('profileContext')?.name ?? 'web', 'workspace-topics.json')"

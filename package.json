@@ -1,0 +1,53 @@
+{
+  "name": "dsh-workspace-topics",
+  "version": "0.1.0",
+  "description": "Automatic topic folders inside DeepSeek Harness workspaces.",
+  "type": "module",
+  "private": true,
+  "author": "Ruiqi Li <ruiqili@zju.edu.cn>",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src/*.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "VERIFICATION.md"
+  ],
+  "engines": {
+    "dsh": "0.2.3-alpha.3"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "0.2.3-alpha.3"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-connection"
+      ]
+    }
+  }
+}

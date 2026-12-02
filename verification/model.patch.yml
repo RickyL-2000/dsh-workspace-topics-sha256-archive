@@ -1,0 +1,14 @@
+- insert:
+    - id: llm-pi-ai-topic-fixture
+      name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+      config:
+        provider: topic-fixture
+        displayName: Topic Fixture
+        api: openai-completions
+        baseURL: http://127.0.0.1:17874/v1
+        headers:
+          Authorization: Bearer synthetic
+        models:
+          - id: topic-model
+            name: Synthetic Topic Model
+            reasoningEfforts: false
