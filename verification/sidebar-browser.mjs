@@ -10,6 +10,7 @@ const { values } = parseArgs({ options: {
   fixture: { type: 'string' },
   'launch-url-file': { type: 'string' },
   result: { type: 'string' },
+  'keep-enabled': { type: 'boolean', default: false },
 } });
 const fixture = values.fixture ?? process.env.DSH_FIXTURE_DIR;
 const launchFile = values['launch-url-file'] ?? (fixture && path.join(fixture, 'launch-url'));
@@ -236,8 +237,10 @@ async function run({ evaluate, poll, stage }) {
   await action(workspace(workspaceId, false), 'Group by topic');
   await poll('previous topic restored on reenabling', `Boolean(${select(`[data-topic-id="${folder}"] ${session(selectedSessionId, true)}`)})`);
   await poll('retained native Session selection through reuse', ariaSelected(selectedSessionId, true));
-  await action(workspace(workspaceId, true), 'Turn off topic grouping');
-  await poll('final native restoration', `Boolean(document.querySelector('[data-sidebar-workspace-header]')) && (${ariaSelected(selectedSessionId, false)})`);
+  if (!values['keep-enabled']) {
+    await action(workspace(workspaceId, true), 'Turn off topic grouping');
+    await poll('final native restoration', `Boolean(document.querySelector('[data-sidebar-workspace-header]')) && (${ariaSelected(selectedSessionId, false)})`);
+  }
   const report = {
     tool: 'Existing Microsoft Edge, isolated headless profile + DevTools Protocol',
     host: 'dsh-v0.2.3-alpha.3 on isolated local Web carrier',
